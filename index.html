@@ -1,1 +1,107 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Study Hub</title>
 
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f6fa;
+      color: #18344b;
+      text-align: center;
+    }
+
+    header {
+      background: #174b70;
+      color: white;
+      padding: 40px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+    }
+
+    main {
+      padding: 40px 15px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      width: 280px;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+
+    button {
+      background: #174b70;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #23658f;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      color: #607080;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Medical Study Hub</h1>
+    <p>Your Complete Medical Learning Platform</p>
+  </header>
+
+  <main>
+    <h2>Welcome to Medical Study Hub</h2>
+    <p>Choose your study category</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <h2>📚 Theoretical Subjects</h2>
+        <p>Study lectures, chapters, flashcards, and MCQs.</p>
+        <button onclick="alert('Coming Soon!')">Explore</button>
+      </div>
+
+      <div class="card">
+        <h2>🔬 Practical Subjects</h2>
+        <p>Practice image identification and practical questions.</p>
+        <button onclick="alert('Coming Soon!')">Explore</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    Medical Study Hub © 2026
+  </footer>
+
+</body>
+</html>
