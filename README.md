@@ -1,1 +1,1 @@
-# medstudy-platform
+# medstudy-platform for medical student
