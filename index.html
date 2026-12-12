@@ -1,107 +1,152 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Medical Study Hub</title>
-
+  <title>Med Study</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f2f6fa;
-      color: #18344b;
+      background: #f3f6fb;
+      color: #203047;
+    }
+    header {
+      background: #173b60;
+      color: white;
+      padding: 28px 16px;
       text-align: center;
     }
-
-    header {
-      background: #174b70;
-      color: white;
-      padding: 40px 15px;
-    }
-
-    header h1 {
-      margin: 0 0 10px;
-      font-size: 30px;
-    }
-
+    header h1 { margin: 0 0 8px; }
     main {
-      padding: 40px 15px;
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 16px;
     }
-
-    .cards {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin-top: 30px;
-    }
-
     .card {
       background: white;
-      width: 280px;
-      padding: 30px 20px;
-      border-radius: 15px;
+      padding: 24px;
+      margin: 16px 0;
+      border-radius: 14px;
       box-shadow: 0 3px 12px #00000012;
     }
-
     button {
-      background: #174b70;
+      background: #24649a;
       color: white;
-      border: none;
-      padding: 12px 25px;
+      border: 0;
       border-radius: 8px;
-      font-size: 16px;
+      padding: 12px 18px;
       cursor: pointer;
+      margin: 5px;
+      font-size: 15px;
     }
-
-    button:hover {
-      background: #23658f;
+    button:hover { background: #17466f; }
+    input {
+      padding: 12px;
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid #ccd5df;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 15px;
     }
-
+    .hidden { display: none; }
+    .subject {
+      background: #f0f5fa;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
     footer {
-      margin-top: 40px;
+      text-align: center;
       padding: 20px;
-      color: #607080;
+      color: #667;
     }
   </style>
 </head>
-
 <body>
 
-  <header>
-    <h1>Medical Study Hub</h1>
-    <p>Your Complete Medical Learning Platform</p>
-  </header>
+<header>
+  <h1>Med Study</h1>
+  <p>Your Medical Learning Platform</p>
+</header>
 
-  <main>
-    <h2>Welcome to Medical Study Hub</h2>
-    <p>Choose your study category</p>
-
-    <div class="cards">
-
-      <div class="card">
-        <h2>📚 Theoretical Subjects</h2>
-        <p>Study lectures, chapters, flashcards, and MCQs.</p>
-        <button onclick="alert('Coming Soon!')">Explore</button>
-      </div>
-
-      <div class="card">
-        <h2>🔬 Practical Subjects</h2>
-        <p>Practice image identification and practical questions.</p>
-        <button onclick="alert('Coming Soon!')">Explore</button>
-      </div>
-
+<main>
+  <section id="home">
+    <div class="card">
+      <h2>Welcome to Med Study</h2>
+      <p>Choose the type of subject you want to study.</p>
+      <button onclick="openSection('theoretical')">
+        Theoretical Subjects
+      </button>
+      <button onclick="openSection('practical')">
+        Practical Subjects
+      </button>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    Medical Study Hub © 2026
-  </footer>
+  <section id="theoretical" class="hidden">
+    <div class="card">
+      <button onclick="goHome()">← Home</button>
+      <h2>Theoretical Subjects</h2>
+      <p>Add your subjects below.</p>
+      <input id="theoryInput" placeholder="Enter subject name">
+      <button onclick="addSubject('theoryInput','theoryList')">
+        + Add Subject
+      </button>
+      <div id="theoryList"></div>
+    </div>
+  </section>
+
+  <section id="practical" class="hidden">
+    <div class="card">
+      <button onclick="goHome()">← Home</button>
+      <h2>Practical Subjects</h2>
+      <p>Add your practical subjects below.</p>
+      <input id="practicalInput" placeholder="Enter subject name">
+      <button onclick="addSubject('practicalInput','practicalList')">
+        + Add Subject
+      </button>
+      <div id="practicalList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Med Study © 2026</footer>
+
+<script>
+  function openSection(section) {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('theoretical').classList.add('hidden');
+    document.getElementById('practical').classList.add('hidden');
+    document.getElementById(section).classList.remove('hidden');
+  }
+
+  function goHome() {
+    document.getElementById('theoretical').classList.add('hidden');
+    document.getElementById('practical').classList.add('hidden');
+    document.getElementById('home').classList.remove('hidden');
+  }
+
+  function addSubject(inputId, listId) {
+    const input = document.getElementById(inputId);
+    const name = input.value.trim();
+
+    if (!name) {
+      alert('Please enter a subject name.');
+      return;
+    }
+
+    const item = document.createElement('div');
+    item.className = 'subject';
+    item.textContent = name;
+
+    document.getElementById(listId).appendChild(item);
+    input.value = '';
+  }
+</script>
 
 </body>
 </html>
